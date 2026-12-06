@@ -56,3 +56,43 @@ body {
     animation-play-state: paused;
   }
 }
+
+/* 산타 썰매: 화면 오른쪽 밖 → 왼쪽 밖으로 천천히 날아갑니다 */
+.santa-flight {
+  left: 0;
+  animation: santa-fly 24s linear -9s infinite; /* 처음부터 화면에 보이도록 중간에서 시작 */
+  will-change: transform;
+}
+
+.santa-bob {
+  animation: santa-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes santa-fly {
+  0% {
+    transform: translateX(110vw);
+  }
+  100% {
+    transform: translateX(-40vw);
+  }
+}
+
+@keyframes santa-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-flight,
+  .santa-bob {
+    animation: none;
+  }
+  .santa-flight {
+    display: none;
+  }
+}

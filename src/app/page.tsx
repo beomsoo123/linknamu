@@ -2,6 +2,7 @@ import ProfileHeader from "@/components/ProfileHeader";
 import LinkCard from "@/components/LinkCard";
 import ThemeToggle from "@/components/ThemeToggle";
 import Snowfall from "@/components/Snowfall";
+import ChristmasScene from "@/components/ChristmasScene";
 import { profile, type LinkItem } from "@/data/profile";
 import { getClicksCollection } from "@/lib/mongodb";
 
@@ -30,7 +31,8 @@ export default async function Home() {
 
   return (
     <>
-      {/* 배경에 내리는 눈 */}
+      {/* 배경: 산타 썰매 · 트리 · 내리는 눈 */}
+      <ChristmasScene />
       <Snowfall />
 
       <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
