@@ -5,3 +5,54 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
 }
+
+/* 연말 배경: 맑은 겨울 하늘 → 따뜻한 크리스마스 빛 */
+.xmas-bg {
+  background:
+    radial-gradient(60rem 30rem at 15% 10%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(40rem 26rem at 90% 85%, rgba(244, 63, 94, 0.18), transparent 65%),
+    radial-gradient(36rem 24rem at 5% 95%, rgba(16, 185, 129, 0.16), transparent 65%),
+    linear-gradient(180deg, #9fc3e3 0%, #cfe2f2 38%, #fbe6e8 78%, #fff6ec 100%);
+  background-attachment: fixed;
+}
+
+.dark .xmas-bg {
+  background:
+    radial-gradient(50rem 28rem at 80% 0%, rgba(99, 102, 241, 0.25), transparent 60%),
+    radial-gradient(40rem 26rem at 90% 90%, rgba(244, 63, 94, 0.16), transparent 65%),
+    radial-gradient(36rem 24rem at 5% 95%, rgba(16, 185, 129, 0.14), transparent 65%),
+    linear-gradient(180deg, #0b1730 0%, #13284a 55%, #2a1a33 100%);
+  background-attachment: fixed;
+}
+
+/* 눈 내리는 효과 */
+.snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow:
+    0 0 6px rgba(255, 255, 255, 0.9),
+    0 0 1px rgba(100, 130, 170, 0.5);
+  animation: snow-fall var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--sway), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 105vh, 0);
+  }
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 눈을 멈춘 채로 보여줍니다 */
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation-play-state: paused;
+  }
+}

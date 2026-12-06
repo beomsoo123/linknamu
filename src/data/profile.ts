@@ -1,3 +1,5 @@
+import profileImage from "./profile-image.json";
+
 export type LinkItem = {
   id: string;
   title: string;
@@ -15,5 +17,6 @@ export type Profile = {
 export const profile: Profile = {
   name: "김범수",
   bio: "풀스택 개발자 / 요즘 AI 개발에 관심이 많아요",
-  image: "/profile.svg",
+  // 사진은 npm run dev 실행 중 프로필 사진을 클릭해서 바꿀 수 있어요.
+  image: profileImage.image,
 };

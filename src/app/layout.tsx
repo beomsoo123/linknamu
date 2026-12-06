@@ -20,7 +20,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="bg-neutral-50 text-neutral-900 antialiased transition-colors dark:bg-neutral-900 dark:text-neutral-100">
+      <body className="xmas-bg min-h-screen text-slate-800 antialiased dark:text-slate-100">
         {children}
       </body>
     </html>

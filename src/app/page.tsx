@@ -1,6 +1,7 @@
 import ProfileHeader from "@/components/ProfileHeader";
 import LinkCard from "@/components/LinkCard";
 import ThemeToggle from "@/components/ThemeToggle";
+import Snowfall from "@/components/Snowfall";
 import { profile, type LinkItem } from "@/data/profile";
 import { getClicksCollection } from "@/lib/mongodb";
 
@@ -28,22 +29,27 @@ export default async function Home() {
   const counts = await getCounts();
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
-      <ThemeToggle />
-      <ProfileHeader name={profile.name} bio={profile.bio} image={profile.image} />
+    <>
+      {/* 배경에 내리는 눈 */}
+      <Snowfall />
 
-      <ul className="mt-10 flex flex-col gap-4">
-        {links.map((link) => (
-          <li key={link.id}>
-            {/* DB가 연결돼 있지 않으면 클릭 수는 표시하지 않습니다 */}
-            <LinkCard link={link} initialCount={counts ? (counts[link.id] ?? 0) : undefined} />
-          </li>
-        ))}
-      </ul>
+      <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
+        <ThemeToggle />
+        <ProfileHeader name={profile.name} bio={profile.bio} image={profile.image} />
 
-      <footer className="mt-auto pt-12 text-center text-xs text-neutral-400">
-        🌳 링크나무
-      </footer>
-    </main>
+        <ul className="mt-10 flex flex-col gap-4">
+          {links.map((link) => (
+            <li key={link.id}>
+              {/* DB가 연결돼 있지 않으면 클릭 수는 표시하지 않습니다 */}
+              <LinkCard link={link} initialCount={counts ? (counts[link.id] ?? 0) : undefined} />
+            </li>
+          ))}
+        </ul>
+
+        <footer className="mt-auto pt-12 text-center text-xs font-medium text-slate-500 dark:text-slate-400">
+          ❄️ Happy New Year 2027 · 링크나무 ❄️
+        </footer>
+      </main>
+    </>
   );
 }

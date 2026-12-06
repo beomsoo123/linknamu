@@ -21,7 +21,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? "밝은 화면으로 전환" : "어두운 화면으로 전환"}
-      className="fixed right-4 top-4 rounded-full border border-neutral-200 bg-white p-2.5 text-lg shadow-sm transition hover:scale-105 dark:border-neutral-700 dark:bg-neutral-800"
+      className="fixed right-4 top-4 z-20 rounded-full border border-white/80 bg-white/75 p-2.5 text-lg shadow-md backdrop-blur-md transition hover:scale-105 dark:border-white/15 dark:bg-white/10"
     >
       {dark === null ? "🌗" : dark ? "☀️" : "🌙"}
     </button>
